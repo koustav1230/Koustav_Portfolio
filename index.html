@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Fix for YouTube embed Error 153 on many setups -->
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+
+    <title>Koustav Dey | Game Developer Portfolio</title>
+    <meta name="description" content="Koustav Dey - Unity Developer | Multiplayer Gameplay Engineer. Featured projects with playable gameplay videos, GitHub, LinkedIn, and resume." />
+
+    <style>
+        :root {
+            --bg1: #0f2027;
+            --bg2: #203a43;
+            --bg3: #2c5364;
+            --panel: #161a1d;
+            --text: #ffffff;
+            --muted: #b8b8b8;
+            --muted2: #8e8e8e;
+            --accent: #00ffc3;
+            --shadow: 0 12px 30px rgba(0,0,0,.25);
+            --radius: 14px;
+            --max: 1200px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+            background: linear-gradient(to right, var(--bg1), var(--bg2), var(--bg3));
+            color: var(--text);
+            overflow-x: hidden;
+            line-height: 1.55;
+        }
+
+        .container {
+            max-width: var(--max);
+            margin: 0 auto;
+            padding: 0 1.1rem;
+        }
+
+        .section {
+            padding: clamp(2rem, 7vw, 3.2rem) 0;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(10,10,10,.78);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255,255,255,.06);
+        }
+
+        .nav-wrap {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: .9rem 0;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            display: flex;
+            align-items: baseline;
+            gap: .55rem;
+            white-space: nowrap;
+        }
+
+            .brand .name {
+                margin: 0;
+                font-size: clamp(1.05rem, 4.5vw, 1.35rem);
+                color: var(--accent);
+                letter-spacing: .2px;
+                font-weight: 800;
+            }
+
+            .brand .tag {
+                font-size: .95rem;
+                color: rgba(255,255,255,.68);
+            }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .25rem;
+            align-items: center;
+        }
+
+            nav a {
+                color: var(--text);
+                text-decoration: none;
+                padding: .5rem .7rem;
+                border-radius: 10px;
+                font-size: clamp(.9rem, 3.4vw, 1rem);
+            }
+
+                nav a:hover {
+                    color: var(--accent);
+                    background: rgba(0,255,195,.08);
+                }
+
+        h2 {
+            margin: 0 0 .9rem 0;
+            font-size: clamp(1.35rem, 4.5vw, 1.75rem);
+            color: var(--accent);
+        }
+
+        h3 {
+            margin: 0 0 .35rem 0;
+            font-size: 1.15rem;
+            color: var(--accent);
+        }
+
+        p {
+            margin: .4rem 0;
+        }
+
+        .subtle {
+            color: var(--muted);
+        }
+
+        .small {
+            color: var(--muted2);
+            font-size: .95rem;
+        }
+
+        .hero {
+            padding: clamp(2.2rem, 8vw, 4rem) 0;
+        }
+
+        .hero-card {
+            background: linear-gradient(180deg, rgba(0,0,0,.45), rgba(0,0,0,.14));
+            border: 1px solid rgba(255,255,255,.08);
+            border-radius: var(--radius);
+            padding: clamp(1.5rem, 4.5vw, 2.3rem);
+            box-shadow: var(--shadow);
+        }
+
+        .hero-title {
+            margin: 0 0 .55rem 0;
+            font-size: clamp(1.65rem, 5.5vw, 2.35rem);
+            line-height: 1.15;
+        }
+
+        .pill-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .5rem;
+            margin: 1.05rem 0 1.25rem 0;
+        }
+
+        .pill {
+            border: 1px solid rgba(0,255,195,.18);
+            background: rgba(0,255,195,.07);
+            color: var(--text);
+            padding: .45rem .7rem;
+            border-radius: 999px;
+            font-size: .92rem;
+        }
+
+        .btn-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .65rem;
+            margin-top: 1rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: .65rem 1rem;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 800;
+            border: 1px solid rgba(0,0,0,.15);
+            background: var(--accent);
+            color: #000;
+        }
+
+            .btn:hover {
+                filter: brightness(.95);
+            }
+
+            .btn.secondary {
+                background: transparent;
+                color: var(--accent);
+                border: 1px solid var(--accent);
+            }
+
+            .btn.ghost {
+                background: rgba(255,255,255,.06);
+                border: 1px solid rgba(255,255,255,.12);
+                color: var(--text);
+                font-weight: 650;
+            }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.25rem;
+        }
+
+        .card {
+            background: rgba(16,18,20,.78);
+            border: 1px solid rgba(255,255,255,.08);
+            border-radius: var(--radius);
+            padding: 1.1rem 1.1rem 1.05rem;
+            box-shadow: 0 10px 24px rgba(0,0,0,.18);
+        }
+
+        .meta {
+            margin: 0 0 .6rem 0;
+            color: var(--muted);
+            font-size: .98rem;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .6rem;
+            margin-top: .85rem;
+        }
+
+        /* Responsive video */
+        .video-wrap {
+            margin-top: .85rem;
+            position: relative;
+            width: 100%;
+            padding-top: 56.25%;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #000;
+            border: 1px solid rgba(255,255,255,.10);
+        }
+
+            .video-wrap iframe {
+                position: absolute;
+                inset: 0;
+                width: 100%;
+                height: 100%;
+                border: 0;
+            }
+
+        .more-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: .75rem;
+            margin-top: 1rem;
+        }
+
+        .mini-card {
+            display: block;
+            background: rgba(10,10,10,.35);
+            border: 1px solid rgba(0,255,195,.16);
+            border-radius: 12px;
+            padding: .85rem .9rem;
+            text-decoration: none;
+            color: var(--text);
+            transition: transform .12s ease, border-color .12s ease;
+        }
+
+            .mini-card:hover {
+                transform: translateY(-2px);
+                border-color: var(--accent);
+                color: var(--accent);
+            }
+
+        .mini-sub {
+            display: block;
+            margin-top: .15rem;
+            color: var(--muted2);
+            font-size: .9rem;
+        }
+
+        .two-col {
+            display: grid;
+            grid-template-columns: 1.3fr .7fr;
+            gap: 1.25rem;
+            align-items: start;
+        }
+
+        ul {
+            margin: .35rem 0 0 0;
+            padding-left: 1.1rem;
+            color: var(--muted);
+        }
+
+        footer {
+            background: #000;
+            color: #9a9a9a;
+            text-align: center;
+            padding: 1.4rem 1rem;
+            border-top: 1px solid rgba(255,255,255,.06);
+        }
+
+        @media (max-width: 900px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+
+            .two-col {
+                grid-template-columns: 1fr;
+            }
+
+            .more-grid {
+                grid-template-columns: repeat(2, minmax(0,1fr));
+            }
+        }
+
+        @media (max-width: 420px) {
+            .more-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <div class="nav-wrap">
+                <div class="brand">
+                    <h1 class="name">Koustav Dey</h1>
+                    <span class="tag">Game Developer</span>
+                </div>
+
+                <nav>
+                    <a href="#projects">Projects</a>
+                    <a href="#about">About</a>
+                    <a href="#resume">Resume</a>
+                    <a href="#contact">Contact</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <div class="hero-card">
+                    <h2 class="hero-title">Unity Developer | Multiplayer Gameplay Engineer</h2>
+                    <p class="subtle">
+                        Building gameplay systems, multiplayer flows, AI/state-driven logic, and performance optimizations.
+                    </p>
+                    <p class="small">
+                        Unity (2D/3D), Photon/Netcode, Addressables, Behaviour Trees, Clean Architecture.
+                    </p>
+
+                    <div class="pill-row">
+                        <span class="pill">Unity</span>
+                        <span class="pill">Multiplayer</span>
+                        <span class="pill">Gameplay Systems</span>
+                        <span class="pill">AI / State Machines</span>
+                        <span class="pill">Optimization</span>
+                    </div>
+
+                    <div class="btn-row">
+                        <a class="btn" href="#projects">View Featured Projects</a>
+                        <a class="btn secondary" href="#resume">View Resume</a>
+                        <a class="btn ghost" href="https://github.com/koustav1230" target="_blank" rel="noopener noreferrer">GitHub</a>
+                        <a class="btn ghost" href="https://www.linkedin.com/in/koustav-dey-a50194205/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="section">
+            <div class="container">
+                <h2>Featured Projects</h2>
+                <p class="subtle">Playable videos on-page + quick links. (Download/Play links can be added later.)</p>
+
+                <div class="grid-2">
+                    <!-- Devil Wars -->
+                    <article class="card">
+                        <h3>Devil Wars</h3>
+                        <p class="meta">Online Multiplayer / Action • 🛠️ Unity • 📱 PC / Mobile</p>
+                        <p>MOBA-style real-time multiplayer arena with ability-based PvP combat.</p>
+
+                        <div class="video-wrap">
+                            <iframe src="https://www.youtube-nocookie.com/embed/uItWl0ukugM"
+                                    title="Devil Wars gameplay"
+                                    loading="lazy"
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                    allowfullscreen>
+                            </iframe>
+                        </div>
+
+                        <div class="actions">
+                            <a class="btn secondary" href="https://www.youtube.com/watch?v=uItWl0ukugM" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
+                            <a class="btn" href="https://github.com/koustav1230" target="_blank" rel="noopener noreferrer">GitHub</a>
+                        </div>
+                    </article>
+
+                    <!-- Sky Lands 3D Prototype -->
+                    <article class="card">
+                        <h3>Sky Lands 3D Prototype</h3>
+                        <p class="meta">Shoot 'Em Up / Action • 🛠️ Unity • 📱 PC</p>
+                        <p>3D shooter prototype focused on movement, combat flow, and pacing.</p>
+
+                        <div class="video-wrap">
+                            <iframe src="https://www.youtube-nocookie.com/embed/Ry9TTwCsICM"
+                                    title="Sky Lands 3D Prototype gameplay"
+                                    loading="lazy"
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                    allowfullscreen>
+                            </iframe>
+                        </div>
+
+                        <div class="actions">
+                            <a class="btn secondary" href="https://www.youtube.com/watch?v=Ry9TTwCsICM" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
+                            <a class="btn" href="https://github.com/koustav1230" target="_blank" rel="noopener noreferrer">GitHub</a>
+                        </div>
+                    </article>
+
+                    <!-- Match Saga -->
+                    <article class="card">
+                        <h3>Match Saga</h3>
+                        <p class="meta">Match 3 Puzzle • 🛠️ Unity • 📱 PC / Mobile</p>
+                        <p>Match-3 puzzle with evolving patterns and increasing difficulty.</p>
+
+                        <div class="video-wrap">
+                            <iframe src="https://www.youtube-nocookie.com/embed/f7Qb_i8d09s"
+                                    title="Match Saga gameplay"
+                                    loading="lazy"
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                    allowfullscreen>
+                            </iframe>
+                        </div>
+
+                        <div class="actions">
+                            <a class="btn secondary" href="https://www.youtube.com/watch?v=f7Qb_i8d09s" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
+                            <a class="btn" href="https://github.com/koustav1230" target="_blank" rel="noopener noreferrer">GitHub</a>
+                        </div>
+                    </article>
+
+                    <!-- Dragon Ball Z Fight -->
+                    <article class="card">
+                        <h3>Dragon Ball Z Fight</h3>
+                        <p class="meta">Fighting & Action • 🛠️ Unity • 📱 PC</p>
+                        <p>Combo-based fighting system with timing and character control.</p>
+
+                        <div class="video-wrap">
+                            <iframe src="https://www.youtube-nocookie.com/embed/h7fyXvumZ8s"
+                                    title="Dragon Ball Z Fight gameplay"
+                                    loading="lazy"
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                    allowfullscreen>
+                            </iframe>
+                        </div>
+
+                        <div class="actions">
+                            <a class="btn secondary" href="https://www.youtube.com/watch?v=h7fyXvumZ8s" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
+                            <a class="btn" href="https://github.com/koustav1230" target="_blank" rel="noopener noreferrer">GitHub</a>
+                        </div>
+                    </article>
+
+                    <!-- 3D Anime Fight -->
+                    <article class="card">
+                        <h3>3D Anime Fight</h3>
+                        <p class="meta">Fighting / Anime • 🛠️ Unity • 📱 PC / Mobile</p>
+                        <p>Anime-style character battles with multiple characters and special moves.</p>
+
+                        <div class="video-wrap">
+                            <iframe src="https://www.youtube-nocookie.com/embed/O0ls120vf3A"
+                                    title="3D Anime Fight gameplay"
+                                    loading="lazy"
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                    allowfullscreen>
+                            </iframe>
+                        </div>
+
+                        <div class="actions">
+                            <a class="btn secondary" href="https://www.youtube.com/watch?v=O0ls120vf3A" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
+                            <a class="btn" href="https://github.com/koustav1230" target="_blank" rel="noopener noreferrer">GitHub</a>
+                        </div>
+                    </article>
+
+                    <!-- Project Boost Prototype -->
+                    <article class="card">
+                        <h3>Project Boost Prototype</h3>
+                        <p class="meta">Arcade & Strategy • 🛠️ Unity • 📱 PC</p>
+                        <p>Timing-based movement: dodge obstacles and traverse platforms to reach the goal.</p>
+
+                        <div class="video-wrap">
+                            <iframe src="https://www.youtube-nocookie.com/embed/RUUKDwOcNa0"
+                                    title="Project Boost Prototype gameplay"
+                                    loading="lazy"
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                    allowfullscreen>
+                            </iframe>
+                        </div>
+
+                        <div class="actions">
+                            <a class="btn secondary" href="https://www.youtube.com/watch?v=RUUKDwOcNa0" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
+                            <a class="btn" href="https://github.com/koustav1230" target="_blank" rel="noopener noreferrer">GitHub</a>
+                        </div>
+                    </article>
+                </div>
+
+                <h2 style="margin-top:2.4rem;">More Projects</h2>
+                <p class="subtle">Add repo links here later (kept minimal for a clean first impression).</p>
+
+                <div class="more-grid">
+                    <a class="mini-card" href="https://github.com/koustav1230" target="_blank" rel="noopener noreferrer">
+                        Dodging Square <span class="mini-sub">Arcade / Strategy • Unity • PC</span>
+                    </a>
+                    <a class="mini-card" href="https://github.com/koustav1230" target="_blank" rel="noopener noreferrer">
+                        Flappy Bird Local 2 Players <span class="mini-sub">Hyper-Casual • Unity • PC</span>
+                    </a>
+                    <a class="mini-card" href="https://github.com/koustav1230" target="_blank" rel="noopener noreferrer">
+                        SkyLands 2D <span class="mini-sub">Shoot 'Em Up • Unity • PC</span>
+                    </a>
+                    <a class="mini-card" href="https://github.com/koustav1230" target="_blank" rel="noopener noreferrer">
+                        Ball Pass 2D <span class="mini-sub">Kids / Hyper-Casual • Unity • PC</span>
+                    </a>
+                    <a class="mini-card" href="https://github.com/koustav1230" target="_blank" rel="noopener noreferrer">
+                        Poke Merge Game <span class="mini-sub">Idle / Merge • Unity • PC / Mobile</span>
+                    </a>
+                    <a class="mini-card" href="https://github.com/koustav1230" target="_blank" rel="noopener noreferrer">
+                        Disco Battle 2D <span class="mini-sub">Local Multiplayer • Unity • PC</span>
+                    </a>
+                    <a class="mini-card" href="https://github.com/koustav1230" target="_blank" rel="noopener noreferrer">
+                        Dragon Ball Z Platformer <span class="mini-sub">Platformer • Unity • PC</span>
+                    </a>
+                    <a class="mini-card" href="https://github.com/koustav1230" target="_blank" rel="noopener noreferrer">
+                        Tile Breaker 2D <span class="mini-sub">Breakout Clone • Unity • PC / Mobile</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="section">
+            <div class="container">
+                <h2>About</h2>
+
+                <div class="two-col">
+                    <div class="card">
+                        <h3>Profile</h3>
+                        <p class="subtle">
+                            Game developer focused on gameplay systems, real-time multiplayer, AI/state-driven logic, and performance optimization.
+                        </p>
+                        <p class="small">
+                            (Resume contains full professional experience and detailed skills.)
+                        </p>
+                    </div>
+
+                    <aside class="card">
+                        <h3>Core Skills</h3>
+                        <ul>
+                            <li>Unity (2D/3D)</li>
+                            <li>Multiplayer foundations</li>
+                            <li>Gameplay systems & architecture</li>
+                            <li>AI logic (state-driven / BT)</li>
+                            <li>Performance & profiling</li>
+                            <li>Git workflows</li>
+                        </ul>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <section id="resume" class="section">
+            <div class="container">
+                <h2>Resume</h2>
+
+                <div class="card">
+                    <p class="subtle">Open the resume in a new tab:</p>
+                    <div class="btn-row">
+                        <a class="btn" href="https://drive.google.com/file/d/1nlIhTwAj33n24G9bh8mED8r5dApbBQBe/view?usp=drive_link" target="_blank" rel="noopener noreferrer">View Resume</a>
+                        <a class="btn secondary" href="#contact">Contact</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="section">
+            <div class="container">
+                <h2>Contact</h2>
+
+                <div class="card">
+                    <p class="subtle">
+                        📧 Email:
+                        <a href="mailto:dsanndy@gmail.com" style="color: var(--accent); text-decoration:none;">dsanndy@gmail.com</a>
+                    </p>
+                    <p class="subtle">
+                        💼 LinkedIn:
+                        <a href="https://www.linkedin.com/in/koustav-dey-a50194205/" target="_blank" rel="noopener noreferrer" style="color: var(--accent); text-decoration:none;">Open profile</a>
+                    </p>
+                    <p class="subtle">
+                        💻 GitHub:
+                        <a href="https://github.com/koustav1230" target="_blank" rel="noopener noreferrer" style="color: var(--accent); text-decoration:none;">Open profile</a>
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2025 Koustav Dey. All rights reserved.</p>
+    </footer>
+</body>
+</html>
